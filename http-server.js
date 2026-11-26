@@ -3,10 +3,13 @@ import cors from "cors";
 import { randomUUID } from "node:crypto";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { SSEServerTransport } from "@modelcontextprotocol/sdk/server/sse.js";
+import { createRequire } from "node:module";
 import { createJotifiMcpServer, formatCOP } from "./core.js";
 import { registerWhatsAppRoutes } from "./whatsapp-bot.js";
 import { fromFirestoreDoc } from "./firestore-client.js";
-import webpush from "web-push";
+
+const require = createRequire(import.meta.url);
+const webpush = require("web-push");
 
 const VAPID_PUBLIC_KEY =
   process.env.VAPID_PUBLIC_KEY ||
